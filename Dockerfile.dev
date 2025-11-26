@@ -1,0 +1,23 @@
+# Dockerfile para desarrollo con hot reload
+FROM node:20-alpine
+
+# Instalar dependencias del sistema
+RUN apk add --no-cache libc6-compat
+
+# Establecer directorio de trabajo
+WORKDIR /app
+
+# Copiar archivos de dependencias
+COPY package*.json ./
+
+# Instalar todas las dependencias (incluidas dev)
+RUN npm install
+
+# Copiar el resto del código (los volúmenes lo sobrescribirán)
+COPY . .
+
+# Exponer puerto
+EXPOSE 3030
+
+# Comando por defecto (se puede sobrescribir en docker-compose)
+CMD ["npm", "run", "dev"]
